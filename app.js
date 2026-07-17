@@ -1,7 +1,7 @@
 /* =====================================================================
    YUNGATHA QUOTING TOOL — app.js
    Plain-language map for John:
-   - TEAM_PASSWORD: the one shared password everyone types to get in.
+   - No password anymore — the app opens straight to "pick your name."
    - firebaseConfig: paste your Firebase project keys here (see the
      "SETUP GUIDE" John was given — this is the ONLY technical part).
    - Everything below that just runs the calculator + syncs data.
@@ -61,19 +61,8 @@ function money(n) {
   return "$" + Number(n).toFixed(2);
 }
 
-// ---------------- PASSWORD GATE ----------------
-function checkPassword() {
-  const val = document.getElementById("passwordInput").value;
-  if (val === TEAM_PASSWORD) {
-    document.getElementById("screenPassword").style.display = "none";
-    startAuthAndProceed();
-  } else {
-    document.getElementById("passwordError").textContent = "Wrong password, try again.";
-  }
-}
-document.getElementById("passwordInput").addEventListener("keydown", e => {
-  if (e.key === "Enter") checkPassword();
-});
+// ---------------- APP START (no password — straight to name picker) ----------------
+startAuthAndProceed();
 
 function startAuthAndProceed() {
   auth.signInAnonymously().then(() => {
@@ -88,7 +77,7 @@ function startAuthAndProceed() {
       }
     });
   }).catch(err => {
-    document.getElementById("passwordError").textContent = "Could not connect: " + err.message;
+    alert("Could not connect: " + err.message);
   });
 }
 
