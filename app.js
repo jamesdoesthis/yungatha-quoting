@@ -7,8 +7,6 @@
    - Everything below that just runs the calculator + syncs data.
    ===================================================================== */
 
-const TEAM_PASSWORD = "YUNGATHA2026"; // <-- change this to whatever password you want the team to use
-
 const firebaseConfig = {
   apiKey: "AIzaSyA84NIadABkwzpLaqWZSSsOJEKvffGv_KM",
   authDomain: "yungatha-quoting.firebaseapp.com",
